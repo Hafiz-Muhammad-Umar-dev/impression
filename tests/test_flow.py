@@ -17,7 +17,8 @@ def test_checkout_flow():
         assert ok.status_code == 201, ok.text
         assert c.get("/api/products/linen-wrap-dress").json()["variants"][0]["stock"] == 8
         over = c.post("/api/orders", json=body | {"items": [{"variant_id": v, "quantity": 9}], "coupon": None, "email": "a@b.ae", "full_name": "T U", "phone": "0501234567", "address": {"building": "1", "street": "s", "area": "a", "emirate": "Dubai"}})
-        assert over.status_code == 409
+        assert over.status_code == 409   
         t = c.post("/api/auth/login", json={"email": "admin@impressionfashion.ae", "password": "ChangeMe123!"}).json()["token"]
         dash = c.get("/api/admin/dashboard", headers={"Authorization": f"Bearer {t}"}).json(); assert dash["total_orders"] == 1
         assert c.get("/api/admin/dashboard").status_code == 401
+
